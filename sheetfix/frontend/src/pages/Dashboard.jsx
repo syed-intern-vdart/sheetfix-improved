@@ -3,7 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Upload, FileSpreadsheet, CheckCircle, AlertTriangle, Wrench, Download, MessageSquare, LogOut, Shield, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import api from '../utils/api';
 
 const PIE_COLORS = ['#22c55e','#f59e0b','#ef4444','#94a3b8'];
@@ -436,7 +436,7 @@ function FeedbackTab() {
 }
 
 export default function Dashboard() {
-  const [searchParams] = [new URLSearchParams(window.location.search)];
+  const [searchParams] = useSearchParams();
   const tab = searchParams.get('tab') || 'upload';
 
   const tabs = { upload:<UploadTab/>, correct:<CorrectTab/>, download:<DownloadTab/>, feedback:<FeedbackTab/> };

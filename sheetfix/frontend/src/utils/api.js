@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE = 'http://localhost:8000/api';
+const BASE = '/api';
 const api = axios.create({ baseURL: BASE });
 
 api.interceptors.request.use(cfg => {
@@ -15,7 +15,7 @@ api.interceptors.response.use(r => r, async err => {
     orig._retry = true;
     try {
       const refresh = localStorage.getItem('refresh');
-      const { data } = await axios.post(`${BASE}/auth/token/refresh/`, { refresh });
+      const { data } = await axios.post('/api/auth/token/refresh/', { refresh });
       localStorage.setItem('access', data.access);
       orig.headers.Authorization = `Bearer ${data.access}`;
       return api(orig);

@@ -125,7 +125,7 @@ def detect_column_type(col_name: str) -> str:
 
 
 # ── Regex ─────────────────────────────────────────────────────────────────────
-RE_EMAIL        = re.compile(r'^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$')
+RE_EMAIL        = re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._%+\-]*[a-zA-Z0-9]@[a-zA-Z0-9][a-zA-Z0-9.\-]*\.[a-zA-Z]{2,}$|^[a-zA-Z0-9]@[a-zA-Z0-9][a-zA-Z0-9.\-]*\.[a-zA-Z]{2,}$')
 RE_DIGITS_ONLY  = re.compile(r'^\d+$')
 RE_LOOKS_PHONE  = re.compile(r'\b\d{7,15}\b')
 RE_DATE_ISO     = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -251,6 +251,9 @@ def _val_name(val, row, col):
 
 def _val_email(val, row, col):
     v = val.strip()
+    # Remove invisible Unicode characters (directional marks, zero-width chars, etc.)
+    import unicodedata
+    v = ''.join(c for c in v if unicodedata.category(c)[0] != 'C' or c in '\t\n\r')
     if not RE_EMAIL.match(v):
         lower = v.lower()
         suggestion = lower if RE_EMAIL.match(lower) else None
